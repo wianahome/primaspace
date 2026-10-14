@@ -1,7 +1,8 @@
 'use client';
 
-import React, { useState } from 'react';
-import { Plus, Trash2, Printer, Building2, MapPin, Phone, Mail } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { Plus, Trash2, Printer, Building2, MapPin, Phone, Mail, MessageSquare, Save } from 'lucide-react';
+import { supabase } from '../utils/supabase';
 
 interface QuotationItem {
   id: string;
@@ -11,20 +12,24 @@ interface QuotationItem {
   price: number;
 }
 
-export default function QuotationMaker() {
+interface QuotationMakerProps {
+  initialData?: any;
+}
+
+export default function QuotationMaker({ initialData }: QuotationMakerProps) {
   // 1. STATE HEADER & QUOTATION INFO
   const [quotationNumber, setQuotationNumber] = useState<string>('QUO-PS-2026-001');
   const [quotationDate, setQuotationDate] = useState<string>(
     new Date().toISOString().split('T')[0]
   );
-  
-  const defaultValidUntil = new Date();
-  defaultValidUntil.setDate(defaultValidUntil.getDate() + 14);
-  const [validUntil, setValidUntil] = useState<string>(
-    defaultValidUntil.toISOString().split('T')[0]
-  );
 
-  // 2. STATE PENGIRIM (PrimaSpace - Kontraktor) & CLIENT
+  const [validUntil, setValidUntil] = useState<string>(() => {
+    const defaultValid = new Date();
+    defaultValid.setDate(defaultValid.getDate() + 14);
+    return defaultValid.toISOString().split('T')[0];
+  });
+
+  // 2. STATE PENGIRIM & CLIENT
   const [senderInfo, setSenderInfo] = useState({
     name: 'PrimaSpace Contractor',
     address: 'Jl. Dewi Sartika 2A, Kuta, Badung, Bali',
@@ -37,9 +42,10 @@ export default function QuotationMaker() {
     address: 'Jl. Sunset Road No. 45, Seminyak, Badung, Bali',
     email: 'project@villaindahbali.com',
     contactPerson: 'Bpk. Hendra Wijaya',
+    whatsappPhone: '6281234567890',
   });
 
-  // 3. STATE ITEM BARANG (Default Proyek Konstruksi / Renovasi)
+  // 3. STATE ITEM BARANG & RINCIAN
   const [items, setItems] = useState<QuotationItem[]>([
     { id: '1', description: 'Pekerjaan Struktur & Pembesian Kolom Utama', quantity: 1, unit: 'Lump Sum', price: 45000000 },
     { id: '2', description: 'Pemasangan Lantai Granite Tile 60x60 Top Grade', quantity: 120, unit: 'm²', price: 280000 },
@@ -47,12 +53,42 @@ export default function QuotationMaker() {
   ]);
 
   const [discountAmount, setDiscountAmount] = useState<number>(0);
-  const [taxRate, setTaxRate] = useState<number>(11); // PPN %
+  const [taxRate, setTaxRate] = useState<number>(11);
   const [terms, setTerms] = useState<string>(
     '1. Pembayaran DP 30% setelah penawaran disetujui (SPK terbit).\n2. Termyn II 40% setelah progress fisik mencapai 60%.\n3. Pelunasan 30% setelah serah terima pekerjaan (Retensi 5% selama 30 hari).\n4. Penawaran berlaku sesuai tanggal berlaku di atas.'
   );
 
-  // MANAJEMEN ITEM (TAMBAH, HAPUS, EDIT)
+  const [isSaving, setIsSaving] = useState<boolean>(false);
+
+  // 4. SYNC DATA AI / INITIAL DATA
+  useEffect(() => {
+    if (initialData) {
+      setClientInfo((prev) => ({
+        ...prev,
+        name: initialData.client_name || prev.name,
+        contactPerson: initialData.client_contact || prev.contactPerson,
+        address: initialData.client_address || prev.address,
+        whatsappPhone: initialData.client_phone || initialData.client_whatsapp || prev.whatsappPhone,
+      }));
+
+      if (initialData.quotation_date) setQuotationDate(initialData.quotation_date);
+      if (initialData.valid_until) setValidUntil(initialData.valid_until);
+      if (initialData.terms) setTerms(initialData.terms);
+
+      if (initialData.items && Array.isArray(initialData.items)) {
+        const formattedItems = initialData.items.map((item: any, idx: number) => ({
+          id: String(Date.now() + idx),
+          description: item.description || '',
+          quantity: Number(item.quantity) || 1,
+          unit: item.unit || 'ls',
+          price: Number(item.price) || 0,
+        }));
+        setItems(formattedItems);
+      }
+    }
+  }, [initialData]);
+
+  // MANAJEMEN ITEM
   const handleAddItem = () => {
     const newItem: QuotationItem = {
       id: Date.now().toString(),
@@ -95,50 +131,135 @@ export default function QuotationMaker() {
     }).format(amount);
   };
 
-  const handlePrint = () => {
-    window.print();
+  // FUNGSI SIMPAN KE SUPABASE
+  const saveToSupabase = async () => {
+    try {
+      setIsSaving(true);
+
+      const { data: quotationData, error: quotationError } = await supabase
+        .from('quotations')
+        .upsert(
+          {
+            quotation_number: quotationNumber,
+            quotation_date: quotationDate,
+            valid_until: validUntil,
+            sender_name: senderInfo.name,
+            sender_address: senderInfo.address,
+            sender_email: senderInfo.email,
+            sender_phone: senderInfo.phone,
+            client_name: clientInfo.name,
+            client_contact: clientInfo.contactPerson,
+            client_address: clientInfo.address,
+            client_email: clientInfo.email,
+            client_whatsapp: clientInfo.whatsappPhone,
+            subtotal: subtotal,
+            discount_amount: discountAmount,
+            tax_rate: taxRate,
+            tax_amount: taxAmount,
+            grand_total: grandTotal,
+            terms: terms,
+          },
+          { onConflict: 'quotation_number' }
+        )
+        .select()
+        .single();
+
+      if (quotationError) throw quotationError;
+
+      if (quotationData && quotationData.id) {
+        await supabase
+          .from('quotation_items')
+          .delete()
+          .eq('quotation_id', quotationData.id);
+
+        const itemsToInsert = items.map((item) => ({
+          quotation_id: quotationData.id,
+          description: item.description,
+          quantity: item.quantity,
+          unit: item.unit,
+          price: item.price,
+          total: item.quantity * item.price,
+        }));
+
+        const { error: itemsError } = await supabase
+          .from('quotation_items')
+          .insert(itemsToInsert);
+
+        if (itemsError) throw itemsError;
+      }
+
+      return true;
+    } catch (error) {
+      console.error('Error saving quotation to Supabase:', error);
+      alert('Gagal menyimpan data ke database Supabase.');
+      return false;
+    } finally {
+      setIsSaving(false);
+    }
+  };
+
+  const handlePrint = async () => {
+    const saved = await saveToSupabase();
+    if (saved) {
+      window.print();
+    }
+  };
+
+  const handleSendWhatsApp = () => {
+    const cleanPhone = clientInfo.whatsappPhone.replace(/[^0-9]/g, '');
+    const message = `Halo ${clientInfo.contactPerson || clientInfo.name},\nBerikut kami lampirkan Penawaran Harga No: *${quotationNumber}* sebesar *${formatCurrency(grandTotal)}*.\n\nTerima kasih,\n*${senderInfo.name}*`;
+    const whatsappUrl = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(message)}`;
+    window.open(whatsappUrl, '_blank');
   };
 
   return (
     <>
-      {/* CSS Khusus untuk Print / PDF agar bersih dari Header/Footer Browser */}
       <style jsx global>{`
         @media print {
           @page {
             size: A4;
-            margin: 10mm; /* Atur margin kertas cetak */
+            margin: 10mm;
           }
           body {
             background-color: white !important;
             -webkit-print-color-adjust: exact;
           }
-          /* Sembunyikan elemen layout website utama jika ikut ter-render */
-          nav, footer, header, .print\:hidden {
+          nav, footer, header, .print\:hidden, .no-print {
             display: none !important;
           }
         }
       `}</style>
 
       <div className="min-h-screen bg-slate-100 p-4 md:p-8 print:p-0 print:bg-white font-sans">
-        {/* Action Bar (Tombol Cetak) */}
-        <div className="max-w-4xl mx-auto mb-6 flex justify-between items-center print:hidden">
+        <div className="max-w-4xl mx-auto mb-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 print:hidden">
           <div>
             <h1 className="text-2xl font-bold text-slate-800">Quotation Generator</h1>
             <p className="text-xs text-slate-500">Penawaran Harga Resmi - PrimaSpace Contractor</p>
           </div>
-          <button
-            onClick={handlePrint}
-            className="flex items-center gap-2 bg-amber-600 hover:bg-amber-700 text-white px-5 py-2.5 rounded-lg font-medium transition shadow cursor-pointer"
-          >
-            <Printer size={18} />
-            Cetak / Download PDF
-          </button>
+          
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              onClick={handleSendWhatsApp}
+              type="button"
+              className="print:hidden no-print flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2.5 rounded-lg font-medium transition shadow cursor-pointer text-sm"
+            >
+              <MessageSquare size={16} />
+              Kirim WA
+            </button>
+
+            <button
+              onClick={handlePrint}
+              disabled={isSaving}
+              type="button"
+              className="flex items-center gap-2 bg-amber-600 hover:bg-amber-700 text-white px-5 py-2.5 rounded-lg font-medium transition shadow cursor-pointer text-sm disabled:opacity-50"
+            >
+              {isSaving ? <Save className="animate-spin" size={16} /> : <Printer size={16} />}
+              {isSaving ? 'Menyimpan...' : 'Simpan & Cetak PDF'}
+            </button>
+          </div>
         </div>
 
-        {/* Lembar Penawaran Harga */}
         <div className="max-w-4xl mx-auto bg-white p-8 md:p-12 rounded-xl shadow-lg print:shadow-none print:p-2 border border-slate-200 print:border-none">
-          
-          {/* Modern Header Kontraktor - Permanent Logo & Info */}
           <div className="flex flex-col md:flex-row justify-between items-start border-b-2 border-slate-800 pb-6 gap-6">
             <div className="flex items-center gap-4">
               <div className="w-14 h-14 bg-slate-900 rounded-xl flex items-center justify-center text-amber-400 font-extrabold text-3xl shadow-inner border border-slate-700">
@@ -157,7 +278,6 @@ export default function QuotationMaker() {
               </div>
             </div>
 
-            {/* Quotation Details Header */}
             <div className="text-right w-full md:w-auto">
               <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-wider">
                 PENAWARAN HARGA
@@ -196,7 +316,6 @@ export default function QuotationMaker() {
             </div>
           </div>
 
-          {/* Info Pengirim & Penerima Penawaran */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 my-6 p-4 rounded-lg bg-slate-50 border border-slate-100 print:bg-transparent print:p-0 print:border-none">
             <div>
               <h3 className="text-xs font-bold text-amber-600 uppercase tracking-wider mb-2 flex items-center gap-1">
@@ -227,6 +346,13 @@ export default function QuotationMaker() {
                 onChange={(e) => setClientInfo({ ...clientInfo, contactPerson: e.target.value })}
                 className="w-full text-xs text-slate-700 italic border-b border-transparent hover:border-slate-300 focus:border-amber-500 outline-none mb-1 bg-transparent"
               />
+              <input
+                type="text"
+                value={clientInfo.whatsappPhone}
+                placeholder="No WhatsApp (misal: 628123456789)"
+                onChange={(e) => setClientInfo({ ...clientInfo, whatsappPhone: e.target.value })}
+                className="w-full text-xs text-slate-600 border-b border-transparent hover:border-slate-300 focus:border-amber-500 outline-none mb-1 bg-transparent print:hidden"
+              />
               <textarea
                 value={clientInfo.address}
                 placeholder="Alamat Proyek / Klien"
@@ -237,7 +363,6 @@ export default function QuotationMaker() {
             </div>
           </div>
 
-          {/* Tabel Rincian Proyek / Pekerjaan */}
           <div className="my-6">
             <table className="w-full text-left border-collapse">
               <thead>
@@ -330,7 +455,6 @@ export default function QuotationMaker() {
             </button>
           </div>
 
-          {/* Syarat & Kalkulasi Total */}
           <div className="flex flex-col md:flex-row justify-between items-start gap-6 border-t border-slate-200 pt-6">
             <div className="w-full md:w-1/2">
               <h4 className="font-bold text-slate-700 text-xs uppercase tracking-wider mb-2">
@@ -384,7 +508,6 @@ export default function QuotationMaker() {
             </div>
           </div>
 
-          {/* Kolom Tanda Tangan */}
           <div className="mt-12 pt-6 border-t border-slate-200 flex justify-between items-end text-center text-xs text-slate-600">
             <div>
               <p className="mb-16">Disetujui Oleh (Klien),</p>
@@ -397,7 +520,6 @@ export default function QuotationMaker() {
               <p className="text-slate-500">Project Estimator / Director</p>
             </div>
           </div>
-
         </div>
       </div>
     </>

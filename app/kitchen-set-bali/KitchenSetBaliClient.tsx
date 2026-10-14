@@ -77,7 +77,7 @@ export function KitchenSetBaliClient() {
                 </p>
                 <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
                   <a
-                    href={`https://wa.me/628135979589?text=${encodeURIComponent(
+                    href={`https://wa.me/6282114507599?text=${encodeURIComponent(
                       'Halo PrimaSpace, saya mau konsultasi kitchen set Denpasar — ingin estimasi & jadwal survey. Lokasi: Denpasar'
                     )}&utm_source=google&utm_medium=landing&utm_campaign=KS-Bali`}
                     target="_blank"
@@ -88,7 +88,7 @@ export function KitchenSetBaliClient() {
                   </a>
 
                   <a
-                    href={`https://wa.me/628135979589?text=${encodeURIComponent(
+                    href={`https://wa.me/6282114507599?text=${encodeURIComponent(
                       'Halo PrimaSpace, saya mau melihat portofolio kitchen set Denpasar sebelum konsultasi'
                     )}&utm_source=google&utm_medium=landing&utm_campaign=KS-Bali`}
                     target="_blank"

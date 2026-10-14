@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, ChangeEvent } from 'react';
+import React, { useState, ChangeEvent, useEffect } from 'react';
 import { Plus, Trash2, Printer, Upload } from 'lucide-react';
 
 // Interface untuk Tipe Data Item Invoice
@@ -11,7 +11,29 @@ interface InvoiceItem {
   price: number;
 }
 
-export default function InvoiceMaker() {
+// Interface untuk Props komponen (Menyelesaikan error TS2322)
+interface InvoiceMakerProps {
+  initialData?: {
+    logo?: string;
+    invoiceNumber?: string;
+    invoiceDate?: string;
+    dueDate?: string;
+    senderInfo?: {
+      name?: string;
+      address?: string;
+      email?: string;
+    };
+    clientInfo?: {
+      name?: string;
+      address?: string;
+      email?: string;
+    };
+    items?: InvoiceItem[];
+    taxRate?: number;
+  };
+}
+
+export default function InvoiceMaker({ initialData }: InvoiceMakerProps) {
   // 1. STATE LOGO & HEADER
   const [logo, setLogo] = useState<string | null>(null);
   const [invoiceNumber, setInvoiceNumber] = useState<string>('INV-2026-001');
@@ -40,6 +62,28 @@ export default function InvoiceMaker() {
   ]);
   const [taxRate, setTaxRate] = useState<number>(11); // PPN %
 
+  // Sync state saat initialData (hasil AI) berubah
+  useEffect(() => {
+    if (initialData) {
+      if (initialData.logo) setLogo(initialData.logo);
+      if (initialData.invoiceNumber) setInvoiceNumber(initialData.invoiceNumber);
+      if (initialData.invoiceDate) setInvoiceDate(initialData.invoiceDate);
+      if (initialData.dueDate) setDueDate(initialData.dueDate);
+      if (initialData.senderInfo) {
+        setSenderInfo((prev) => ({ ...prev, ...initialData.senderInfo }));
+      }
+      if (initialData.clientInfo) {
+        setClientInfo((prev) => ({ ...prev, ...initialData.clientInfo }));
+      }
+      if (initialData.items && initialData.items.length > 0) {
+        setItems(initialData.items);
+      }
+      if (typeof initialData.taxRate === 'number') {
+        setTaxRate(initialData.taxRate);
+      }
+    }
+  }, [initialData]);
+
   // -------------------------------------------------------------
   // FUNGSI LOGO UPLOAD
   // -------------------------------------------------------------
@@ -57,7 +101,6 @@ export default function InvoiceMaker() {
   // -------------------------------------------------------------
   // FUNGSI MANAJEMEN ITEM (TAMBAH, HAPUS, EDIT)
   // -------------------------------------------------------------
-  // A. Tambah Baris Baru
   const handleAddItem = () => {
     const newItem: InvoiceItem = {
       id: Date.now().toString(),
@@ -68,12 +111,10 @@ export default function InvoiceMaker() {
     setItems([...items, newItem]);
   };
 
-  // B. Hapus Baris Item Berdasarkan ID
   const handleRemoveItem = (id: string) => {
     setItems(items.filter((item) => item.id !== id));
   };
 
-  // C. Update Nilai Field Item (Deskripsi, Qty, atau Harga)
   const handleItemChange = (
     id: string,
     field: keyof InvoiceItem,
@@ -99,7 +140,6 @@ export default function InvoiceMaker() {
   const taxAmount = (subtotal * taxRate) / 100;
   const grandTotal = subtotal + taxAmount;
 
-  // Format Mata Uang Rupiah
   const formatCurrency = (amount: number) => {
     return new Intl.NumberFormat('id-ID', {
       style: 'currency',
@@ -108,14 +148,13 @@ export default function InvoiceMaker() {
     }).format(amount);
   };
 
-  // Cetak Dokumen / PDF
   const handlePrint = () => {
     window.print();
   };
 
   return (
     <div className="min-h-screen bg-slate-100 p-4 md:p-8 print:p-0 print:bg-white">
-      {/* Action Bar / Tombol Cetak (Sembunyi saat diprint) */}
+      {/* Action Bar */}
       <div className="max-w-4xl mx-auto mb-6 flex justify-between items-center print:hidden">
         <h1 className="text-2xl font-bold text-slate-800">Invoice Generator</h1>
         <button
@@ -133,7 +172,6 @@ export default function InvoiceMaker() {
         {/* Header: Logo & Info Faktur */}
         <div className="flex flex-col md:flex-row justify-between items-start border-b border-slate-200 pb-8 gap-6">
           <div className="w-full md:w-1/2">
-            {/* Box Upload Logo Header */}
             <div className="relative group w-48 h-24 border-2 border-dashed border-slate-300 rounded-lg flex items-center justify-center bg-slate-50 overflow-hidden print:border-none print:bg-transparent">
               {logo ? (
                 <img
@@ -156,7 +194,6 @@ export default function InvoiceMaker() {
             </div>
           </div>
 
-          {/* Nomor & Tanggal Invoice */}
           <div className="text-right w-full md:w-auto">
             <h2 className="text-3xl font-extrabold text-slate-800 tracking-wider">INVOICE</h2>
             <div className="mt-2 space-y-1 text-sm text-slate-600">
@@ -193,7 +230,6 @@ export default function InvoiceMaker() {
 
         {/* Informasi Pengirim & Penerima */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 my-8 text-sm">
-          {/* Form Pengirim */}
           <div>
             <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Dari (Pengirim)</h3>
             <input
@@ -219,7 +255,6 @@ export default function InvoiceMaker() {
             />
           </div>
 
-          {/* Form Penerima / Klien */}
           <div>
             <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Penerima (Klien)</h3>
             <input
@@ -246,7 +281,7 @@ export default function InvoiceMaker() {
           </div>
         </div>
 
-        {/* Tabel Item Barang / Jasa */}
+        {/* Tabel Item */}
         <div className="my-8">
           <table className="w-full text-left border-collapse">
             <thead>
@@ -261,7 +296,6 @@ export default function InvoiceMaker() {
             <tbody className="divide-y divide-slate-100 text-sm">
               {items.map((item) => (
                 <tr key={item.id} className="group">
-                  {/* Edit Deskripsi */}
                   <td className="py-3 px-2">
                     <input
                       type="text"
@@ -273,8 +307,6 @@ export default function InvoiceMaker() {
                       className="w-full border-b border-transparent hover:border-slate-300 focus:border-blue-500 outline-none"
                     />
                   </td>
-
-                  {/* Edit Qty */}
                   <td className="py-3 px-2 text-center">
                     <input
                       type="number"
@@ -290,8 +322,6 @@ export default function InvoiceMaker() {
                       className="w-16 text-center border-b border-transparent hover:border-slate-300 focus:border-blue-500 outline-none"
                     />
                   </td>
-
-                  {/* Edit Harga Satuan */}
                   <td className="py-3 px-2 text-right">
                     <input
                       type="number"
@@ -307,13 +337,9 @@ export default function InvoiceMaker() {
                       className="w-32 text-right border-b border-transparent hover:border-slate-300 focus:border-blue-500 outline-none"
                     />
                   </td>
-
-                  {/* Perhitungan Total Per Baris */}
                   <td className="py-3 px-2 text-right font-medium text-slate-700">
                     {formatCurrency(item.quantity * item.price)}
                   </td>
-
-                  {/* Tombol Hapus Baris */}
                   <td className="py-3 px-2 text-center print:hidden">
                     <button
                       onClick={() => handleRemoveItem(item.id)}
@@ -328,7 +354,6 @@ export default function InvoiceMaker() {
             </tbody>
           </table>
 
-          {/* Tombol Tambah Baris */}
           <button
             onClick={handleAddItem}
             className="mt-4 flex items-center gap-1.5 text-sm font-semibold text-blue-600 hover:text-blue-700 print:hidden cursor-pointer"
@@ -337,23 +362,20 @@ export default function InvoiceMaker() {
           </button>
         </div>
 
-        {/* Ringkasan & Total Pembayaran */}
+        {/* Ringkasan & Total */}
         <div className="flex flex-col md:flex-row justify-between items-start gap-6 border-t border-slate-200 pt-6">
           <div className="w-full md:w-1/2 text-xs text-slate-500">
             <p className="font-semibold text-slate-700 mb-1">Catatan / Pembayaran:</p>
-            <p>Transfer Bank BCA: 123-456-7890 a/n PT Maju Bersama</p>
-            <p>Terima kasih atas kerja sama Anda!</p>
+            <p>Transfer Bank BRI: 059101000539307 a/n CV BINA NUSA PRIMA</p>
+            <p>Terima kasih atas kerja samanya!</p>
           </div>
 
-          {/* Rincian Kalkulasi Akhir */}
           <div className="w-full md:w-80 space-y-2 text-sm">
-            {/* Subtotal */}
             <div className="flex justify-between text-slate-600">
               <span>Subtotal</span>
               <span className="font-medium">{formatCurrency(subtotal)}</span>
             </div>
 
-            {/* Edit Persentase Pajak & Kalkulasi Pajak */}
             <div className="flex justify-between items-center text-slate-600">
               <span className="flex items-center gap-1">
                 Pajak (PPN
@@ -370,7 +392,6 @@ export default function InvoiceMaker() {
               <span className="font-medium">{formatCurrency(taxAmount)}</span>
             </div>
 
-            {/* Total Bayar (Grand Total) */}
             <div className="flex justify-between text-slate-800 text-lg font-bold border-t border-slate-300 pt-2">
               <span>Total Bayar</span>
               <span className="text-blue-600">{formatCurrency(grandTotal)}</span>
