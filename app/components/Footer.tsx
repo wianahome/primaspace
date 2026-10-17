@@ -91,9 +91,9 @@ export default function Footer() {
                   <MapPin className="w-3.5 h-3.5" />
                 </div>
                 <div className="space-y-1">
-                  <p className="text-[10px] font-bold tracking-wider text-neutral-400 uppercase">Alamat Kantor</p>
+                  <p className="text-[10px] font-bold tracking-wider text-neutral-400 uppercase">Alamat :</p>
                   <p className="text-neutral-300 text-xs font-light leading-relaxed">
-                    Jl. Dewi Sartika 2A, Kuta, Badung, Bali
+                    Jl. Nakula Jl. Jatayu II Kuta, Badung, Bali 80361
                   </p>
                 </div>
               </div>
