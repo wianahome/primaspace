@@ -28,7 +28,7 @@ const PROJECTS: ProjectItem[] = [
     title: 'Global Tech Summit — 8m × 6m Island Stand',
     specs: 'CNC Multiplex + HPL Matte Finish + Seamless LED Screen & Rigging',
     dimensions: '8m × 6m',
-    image: '/images/portfolio-island-booth-bndcc.webp',
+    image: 'https://res.cloudinary.com/dlerwn8af/image/upload/v1796708110/custom-island-booth-bali_u2o6ke.jpg',
   },
   {
     id: 2,
@@ -37,7 +37,7 @@ const PROJECTS: ProjectItem[] = [
     title: 'ASEAN Trade & Tourism Pavilion — 12m × 6m',
     specs: 'Duco Spray Structure + Suspended Header + Custom Display Counters',
     dimensions: '12m × 6m',
-    image: '/images/portfolio-country-pavilion-bicc.webp',
+    image: 'https://res.cloudinary.com/dlerwn8af/image/upload/v1796708511/bicc-booth-bali_bmqiot.jpg',
   },
   {
     id: 3,
@@ -46,7 +46,7 @@ const PROJECTS: ProjectItem[] = [
     title: 'International Medical Congress Main Stage',
     specs: '24m Layered Timber Backdrop + Podium + DMX Architectural Lighting',
     dimensions: '24m × 5m',
-    image: '/images/portfolio-stage-backdrop-sanur.webp',
+    image: 'https://res.cloudinary.com/dlerwn8af/image/upload/v1796708828/medical-booth-bali_dhwxd4.jpg',
   },
   {
     id: 4,
@@ -55,7 +55,7 @@ const PROJECTS: ProjectItem[] = [
     title: 'Hospitality & Marine Expo — 6m × 3m Peninsula',
     specs: 'Curved Laminate Wall + Backlit 3D Acrylic Logo + Lounge Area',
     dimensions: '6m × 3m',
-    image: '/images/portfolio-peninsula-booth-jimbaran.webp',
+    image: 'https://res.cloudinary.com/dlerwn8af/image/upload/v1796709148/marine-booth-bali_uf1lsd.jpg',
   },
   {
     id: 5,
@@ -64,7 +64,7 @@ const PROJECTS: ProjectItem[] = [
     title: 'Clean Energy Forum — Double-Level Feature Stand',
     specs: 'Reinforced Steel & Timber Frame + Acrylic Lightboxes + VIP Deck',
     dimensions: '9m × 6m',
-    image: '/images/portfolio-energy-stand-bndcc.webp',
+    image: 'https://res.cloudinary.com/dlerwn8af/image/upload/v1796709682/Gemini_Generated_Image_cp463rcp463rcp46_gnaidw.jpg',
   },
   {
     id: 6,
@@ -73,7 +73,7 @@ const PROJECTS: ProjectItem[] = [
     title: 'Gala Dinner & Brand Activation Entrance Arch',
     specs: 'Custom CNC Archway + Neon Flex Accents + Registration Counters',
     dimensions: '10m × 4m',
-    image: '/images/portfolio-activation-arch-nusadua.webp',
+    image: 'https://res.cloudinary.com/dlerwn8af/image/upload/v1796709979/entrance-booth-bali_nxsfw9.jpg',
   },
 ];
 

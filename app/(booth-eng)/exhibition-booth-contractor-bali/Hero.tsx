@@ -105,7 +105,7 @@ export default function Hero() {
               {/* Image Container */}
               <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-slate-950 border border-slate-800">
                 <img
-                  src="/images/exhibition-booth-bali-hero.webp"
+                  src="https://res.cloudinary.com/dlerwn8af/image/upload/v1796707344/booth-pavillion_bali_yhrx8v.jpg"
                   alt="Custom exhibition booth built by PrimaSpace Bali at Nusa Dua Convention Center"
                   className="w-full h-full object-cover object-center"
                 />
