@@ -35,7 +35,7 @@ export default function FinalCta() {
           {/* CTA Action Buttons */}
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2 max-w-md mx-auto">
             <a
-              href="https://wa.me/6281234567890?text=Halo%20Neon%20Box%20Bali,%20saya%20mau%20konsultasi%20pembuatan%20signage"
+              href="https://wa.me/6282114507599?text=Halo%20Neon%20Box%20Bali,%20saya%20mau%20konsultasi%20pembuatan%20signage"
               target="_blank"
               rel="noopener noreferrer"
               className="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-cyan-500 to-fuchsia-600 text-white font-bold text-base shadow-[0_0_25px_rgba(6,182,212,0.4)] hover:shadow-[0_0_35px_rgba(217,70,239,0.6)] hover:scale-[1.02] transition-all duration-300 flex items-center justify-center gap-2"

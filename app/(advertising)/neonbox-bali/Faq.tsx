@@ -128,7 +128,7 @@ export default function Faq() {
           <p className="text-xs sm:text-sm text-slate-400">
             Punya pertanyaan lain mengenai layanan neonbox Denpasar & Bali?{' '}
             <a
-              href="https://wa.me/6281234567890?text=Halo%20Neon%20Box%20Bali,%20saya%20mau%20tanya-tanya%20mengenai%20layanan%20neonbox"
+              href="https://wa.me/6282114507599?text=Halo%20Neon%20Box%20Bali,%20saya%20mau%20tanya-tanya%20mengenai%20layanan%20neonbox"
               target="_blank"
               rel="noopener noreferrer"
               className="text-cyan-400 font-semibold underline hover:text-fuchsia-400 transition-colors"

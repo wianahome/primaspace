@@ -164,7 +164,7 @@ export default function Services() {
       {/* 3-Column Services Grid */}
       <div className="mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
         {SERVICES.map((service) => {
-          const waHref = `https://wa.me/6281234567890?text=${encodeURIComponent(
+          const waHref = `https://wa.me/6282114507599?text=${encodeURIComponent(
             service.whatsappText
           )}`;
 

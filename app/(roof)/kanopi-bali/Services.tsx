@@ -157,7 +157,7 @@ export default function ServicesSection() {
                     Garansi Presisi & Rapi
                   </span>
                   <a
-                    href={`https://wa.me/628135979589?text=Halo,%20saya%20tertarik%20dengan%20${encodeURIComponent(
+                    href={`https://wa.me/6282114507599?text=Halo,%20saya%20tertarik%20dengan%20${encodeURIComponent(
                       item.title
                     )}`}
                     target="_blank"

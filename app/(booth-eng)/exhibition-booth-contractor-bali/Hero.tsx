@@ -11,7 +11,7 @@ import {
 
 export default function Hero() {
   const whatsappUrl =
-    'https://wa.me/6281234567890?text=Hello%20PrimaSpace%20Bali,%20we%20are%20planning%20an%20exhibition%20in%20Bali%20and%20would%20like%20to%20request%20a%20booth%20fabrication%20quote.';
+    'https://wa.me/6282114507599?text=Hello%20PrimaSpace%20Bali,%20we%20are%20planning%20an%20exhibition%20in%20Bali%20and%20would%20like%20to%20request%20a%20booth%20fabrication%20quote.';
 
   return (
     <section className="relative overflow-hidden py-20 sm:py-28 lg:py-32 border-b border-slate-900">

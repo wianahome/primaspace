@@ -124,7 +124,7 @@ export default function ServiceArea() {
                 </div>
 
                 <a
-                  href={`https://wa.me/6281234567890?text=Halo%20Neon%20Box%20Bali,%20saya%20mau%20tanya%20pemasangan%20di%20area%20${encodeURIComponent(
+                  href={`https://wa.me/6282114507599?text=Halo%20Neon%20Box%20Bali,%20saya%20mau%20tanya%20pemasangan%20di%20area%20${encodeURIComponent(
                     area.region
                   )}`}
                   target="_blank"
@@ -151,7 +151,7 @@ export default function ServiceArea() {
               </p>
             </div>
             <a
-              href="https://wa.me/6281234567890?text=Halo%20Neon%20Box%20Bali,%20apakah%20bisa%20pemasangan%20di%20luar%20Badung%20Denpasar?"
+              href="https://wa.me/6282114507599?text=Halo%20Neon%20Box%20Bali,%20apakah%20bisa%20pemasangan%20di%20luar%20Badung%20Denpasar?"
               target="_blank"
               rel="noopener noreferrer"
               className="whitespace-nowrap px-5 py-2.5 rounded-xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-xs font-semibold hover:bg-cyan-500/20 transition-all text-center"

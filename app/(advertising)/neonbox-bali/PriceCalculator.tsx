@@ -90,7 +90,7 @@ export default function PriceCalculator() {
 
 Apakah bisa dijadwalkan survei lokasi / negosiasi desain?`;
 
-    const waUrl = `https://wa.me/6281234567890?text=${encodeURIComponent(message)}`;
+    const waUrl = `https://wa.me/6282114507599?text=${encodeURIComponent(message)}`;
     window.open(waUrl, '_blank');
   };
 

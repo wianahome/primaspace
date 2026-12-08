@@ -31,7 +31,7 @@ export default function Home() {
     '@type': 'LocalBusiness',
     name: 'Jasa Kanopi Bali',
     image: 'https://domain-anda.com/hero-kanopi.jpg',
-    telephone: '+6281234567890',
+    telephone: '+6282114507599',
     address: {
       '@type': 'PostalAddress',
       addressLocality: 'Denpasar',
@@ -71,7 +71,7 @@ export default function Home() {
               </p>
               <div className="pt-2">
                 <a
-                  href="https://wa.me/628135979589?text=Halo%20saya%20ingin%20konsultasi%20kanopi"
+                  href="https://wa.me/6282114507599?text=Halo%20saya%20ingin%20konsultasi%20kanopi"
                   className="inline-block bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold px-8 py-4 rounded-xl shadow-lg transition-all"
                 >
                   Konsultasi Gratis via WhatsApp

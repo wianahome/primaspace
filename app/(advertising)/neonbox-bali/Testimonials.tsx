@@ -140,7 +140,7 @@ export default function Testimonials() {
         {/* Bottom Callout */}
         <div className="text-center pt-4">
           <a
-            href="https://wa.me/6281234567890?text=Halo%20Neon%20Box%20Bali,%20saya%20mau%20minta%20referensi%20portofolio%20lainnya"
+            href="https://wa.me/6282114507599?text=Halo%20Neon%20Box%20Bali,%20saya%20mau%20minta%20referensi%20portofolio%20lainnya"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-slate-400 hover:text-cyan-300 transition-colors"

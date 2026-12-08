@@ -136,7 +136,7 @@ export default function Process() {
               <p className="text-xs text-slate-400">Jadwalkan survei lokasi tempat usaha Anda di Bali hari ini secara GRATIS.</p>
             </div>
             <a
-              href="https://wa.me/6281234567890?text=Halo%20Neon%20Box%20Bali,%20saya%20mau%20jadwal%20survei%20lokasi%20gratis"
+              href="https://wa.me/6282114507599?text=Halo%20Neon%20Box%20Bali,%20saya%20mau%20jadwal%20survei%20lokasi%20gratis"
               target="_blank"
               rel="noopener noreferrer"
               className="whitespace-nowrap px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-fuchsia-600 text-white text-xs sm:text-sm font-semibold hover:shadow-[0_0_20px_rgba(217,70,239,0.4)] transition-all duration-300"

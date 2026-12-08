@@ -99,7 +99,7 @@ export default function AlumuniumBaliPage() {
     '@type': 'LocalBusiness',
     name: 'Jasa Alumunium & Kaca Bali',
     image: 'https://primaspace.id/hero-alumunium.jpg',
-    telephone: '+628135979589',
+    telephone: '+6282114507599',
     address: {
       '@type': 'PostalAddress',
       addressLocality: 'Denpasar',
@@ -139,7 +139,7 @@ export default function AlumuniumBaliPage() {
               </p>
               <div className="flex flex-col sm:flex-row gap-4 pt-4">
                 <a
-                  href="https://wa.me/6281234567890?text=Halo%20saya%20ingin%20konsultasi%20jasa%20alumunium%20di%20Bali"
+                  href="https://wa.me/6282114507599?text=Halo%20saya%20ingin%20konsultasi%20jasa%20alumunium%20di%20Bali"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-center px-8 py-4 rounded-xl shadow-lg transition-all"
@@ -222,7 +222,7 @@ export default function AlumuniumBaliPage() {
                       Garansi Kualitas
                     </span>
                     <a
-                      href={`https://wa.me/628135979589?text=Halo,%20saya%20tertarik%20pemesanan%20${encodeURIComponent(
+                      href={`https://wa.me/6282114507599?text=Halo,%20saya%20tertarik%20pemesanan%20${encodeURIComponent(
                         item.title
                       )}`}
                       target="_blank"

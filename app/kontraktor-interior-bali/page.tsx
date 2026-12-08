@@ -55,7 +55,7 @@ const structuredData = {
     '@type': 'LocalBusiness',
     name: 'PrimaSpace',
     url: 'https://primaspace.id',
-    telephone: '+6281234567890',
+    telephone: '+6282114507599',
     address: {
       '@type': 'PostalAddress',
       addressLocality: 'Denpasar',

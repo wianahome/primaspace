@@ -73,7 +73,7 @@ export function KontraktorInteriorBaliClient() {
                     Konsultasi Kontraktor
                   </Link>
                   <Link
-                    href="https://wa.me/628135979589?text=Halo%20PrimaSpace,%20Saya%20mau%20minta%20estimasi%20RAB%20kontraktor%20interior%20Bali"
+                    href="https://wa.me/6282114507599?text=Halo%20PrimaSpace,%20Saya%20mau%20minta%20estimasi%20RAB%20kontraktor%20interior%20Bali"
                     target="_blank"
                     className="inline-flex items-center justify-center rounded-full border border-white/10 bg-transparent px-7 py-3 text-base font-semibold text-neutral-300 transition hover:border-amber-500 hover:text-amber-300"
                   >

@@ -85,7 +85,7 @@ const PROCESS_STEPS: ProcessStep[] = [
 
 export default function Process() {
   const whatsappUrl =
-    'https://wa.me/6281234567890?text=Hello%20PrimaSpace%20Bali,%20we%20have%20an%20upcoming%20event%20in%20Bali%20and%20would%20like%20to%20start%20with%20a%20brief%20review.';
+    'https://wa.me/6282114507599?text=Hello%20PrimaSpace%20Bali,%20we%20have%20an%20upcoming%20event%20in%20Bali%20and%20would%20like%20to%20start%20with%20a%20brief%20review.';
 
   return (
     <section

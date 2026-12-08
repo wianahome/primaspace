@@ -142,7 +142,7 @@ export default function Features() {
             <p className="text-xs sm:text-sm text-slate-400">Tim teknis kami siap melakukan survei lokasi dan memberikan saran spesifikasi terbaik.</p>
           </div>
           <a
-            href="https://wa.me/6281234567890?text=Halo%20Neon%20Box%20Bali,%20saya%20mau%20konsultasi%20mengenai%20garansi%20dan%20material%20tahan%20cuaca"
+            href="https://wa.me/6282114507599?text=Halo%20Neon%20Box%20Bali,%20saya%20mau%20konsultasi%20mengenai%20garansi%20dan%20material%20tahan%20cuaca"
             target="_blank"
             rel="noopener noreferrer"
             className="whitespace-nowrap px-6 py-3 rounded-xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-sm font-semibold hover:bg-cyan-500/20 transition-all duration-300"

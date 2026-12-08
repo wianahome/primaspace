@@ -75,7 +75,7 @@ export default function Faq() {
   };
 
   const whatsappUrl =
-    'https://wa.me/6281234567890?text=Hello%20PrimaSpace%20Bali,%20we%20are%20looking%20for%20an%20exhibition%20booth%20contractor%20in%20Bali%20and%20have%20a%20few%20questions.';
+    'https://wa.me/6282114507599?text=Hello%20PrimaSpace%20Bali,%20we%20are%20looking%20for%20an%20exhibition%20booth%20contractor%20in%20Bali%20and%20have%20a%20few%20questions.';
 
   return (
     <section

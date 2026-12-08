@@ -101,7 +101,7 @@ const BALI_VENUES: VenueCard[] = [
 
 export default function ServiceArea() {
   const whatsappUrl =
-    'https://wa.me/6281234567890?text=Hello%20PrimaSpace%20Bali,%20we%20are%20exhibiting%20at%20a%20venue%20in%20Bali%20and%20need%20a%20booth%20contractor.';
+    'https://wa.me/6282114507599?text=Hello%20PrimaSpace%20Bali,%20we%20are%20exhibiting%20at%20a%20venue%20in%20Bali%20and%20need%20a%20booth%20contractor.';
 
   return (
     <section
@@ -192,7 +192,7 @@ export default function ServiceArea() {
               {/* Bottom Inquiry Link */}
               <div className="mt-6 pt-4 border-t border-slate-800/70">
                 <a
-                  href={`https://wa.me/6281234567890?text=${encodeURIComponent(
+                  href={`https://wa.me/6282114507599?text=${encodeURIComponent(
                     `Hello PrimaSpace Bali, we are planning an exhibition booth at ${venue.name} and would like to request a quote.`
                   )}`}
                   target="_blank"

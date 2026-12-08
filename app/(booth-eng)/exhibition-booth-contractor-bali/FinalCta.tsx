@@ -10,7 +10,7 @@ import {
 
 export default function FinalCta() {
   const whatsappUrl =
-    'https://wa.me/6281234567890?text=Hello%20PrimaSpace%20Bali,%20we%20are%20planning%20an%20exhibition%20in%20Bali%20and%20would%20like%20to%20request%20a%20quote%20and%203D%20review.';
+    'https://wa.me/6282114507599?text=Hello%20PrimaSpace%20Bali,%20we%20are%20planning%20an%20exhibition%20in%20Bali%20and%20would%20like%20to%20request%20a%20quote%20and%203D%20review.';
 
   const emailSubject = encodeURIComponent(
     'Exhibition Booth Inquiry — Bali Event (PrimaSpace)'

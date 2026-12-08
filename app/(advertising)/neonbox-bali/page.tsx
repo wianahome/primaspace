@@ -32,7 +32,7 @@ export default function Home() {
           </nav>
 
           <a
-            href="https://wa.me/6281234567890?text=Halo%20Neon%20Box%20Bali,%20saya%20mau%20tanya%20harga"
+            href="https://wa.me/6282114507599?text=Halo%20Neon%20Box%20Bali,%20saya%20mau%20tanya%20harga"
             target="_blank"
             rel="noopener noreferrer"
             className="px-4 py-2 rounded-lg bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-sm font-medium hover:bg-cyan-500/20 transition-all"

@@ -153,7 +153,7 @@ export default function Services() {
 
                   {/* CTA Button */}
                   <a
-                    href={`https://wa.me/6281234567890?text=Halo%20Neon%20Box%20Bali,%20saya%20tertarik%20tanya%20harga%20layanan%20${encodeURIComponent(
+                    href={`https://wa.me/6282114507599?text=Halo%20Neon%20Box%20Bali,%20saya%20tertarik%20tanya%20harga%20layanan%20${encodeURIComponent(
                       service.title
                     )}`}
                     target="_blank"

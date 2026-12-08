@@ -148,7 +148,7 @@ export default function PriceCalculator() {
 • Add-ons: ${selectedAddonNames.length > 0 ? selectedAddonNames.join(', ') : 'None'}
 • Estimated Budget Range: ${formatMoney(minRangeUsd)} – ${formatMoney(maxRangeUsd)}`;
 
-  const whatsappUrl = `https://wa.me/6281234567890?text=${encodeURIComponent(
+  const whatsappUrl = `https://wa.me/6282114507599?text=${encodeURIComponent(
     whatsappMessage
   )}`;
 

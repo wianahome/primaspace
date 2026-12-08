@@ -94,7 +94,7 @@ export default function Portfolio() {
       : PROJECTS.filter((project) => project.category === activeCategory);
 
   const whatsappUrl =
-    'https://wa.me/6281234567890?text=Hello%20PrimaSpace%20Bali,%20I%20saw%20your%20exhibition%20booth%20portfolio%20and%20would%20like%20to%20discuss%20our%20booth%20design.';
+    'https://wa.me/6282114507599?text=Hello%20PrimaSpace%20Bali,%20I%20saw%20your%20exhibition%20booth%20portfolio%20and%20would%20like%20to%20discuss%20our%20booth%20design.';
 
   return (
     <section

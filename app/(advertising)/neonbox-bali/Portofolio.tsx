@@ -172,7 +172,7 @@ export default function Portfolio() {
         <div className="pt-8 text-center">
           <p className="text-slate-400 text-sm mb-4">Punya konsep desain sendiri untuk tempat usahamu?</p>
           <a
-            href="https://wa.me/6281234567890?text=Halo%20Neon%20Box%20Bali,%20saya%20mau%20konsultasi%20desain%20custom"
+            href="https://wa.me/6282114507599?text=Halo%20Neon%20Box%20Bali,%20saya%20mau%20konsultasi%20desain%20custom"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-cyan-500/40 bg-cyan-500/10 text-cyan-300 text-sm font-semibold hover:bg-cyan-500/20 transition-all duration-300 hover:shadow-[0_0_20px_rgba(6,182,212,0.3)]"
@@ -227,7 +227,7 @@ export default function Portfolio() {
 
               <div className="pt-2 flex justify-end">
                 <a
-                  href={`https://wa.me/6281234567890?text=Halo%20Neon%20Box%20Bali,%20saya%20tertarik%20dengan%20model%20${encodeURIComponent(selectedImage.title)}`}
+                  href={`https://wa.me/6282114507599?text=Halo%20Neon%20Box%20Bali,%20saya%20tertarik%20dengan%20model%20${encodeURIComponent(selectedImage.title)}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-fuchsia-600 text-white text-sm font-semibold hover:shadow-[0_0_20px_rgba(217,70,239,0.5)] transition-all"
