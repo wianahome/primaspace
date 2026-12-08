@@ -19,6 +19,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/acp-bali',
     '/alumunium-bali',
     '/neonbox-bali',
+    '/exhibition-booth-contractor-bali',
     '/tentang-kami',
     '/kontak',
     '/blog',
