@@ -1,9 +1,11 @@
 import { Metadata } from 'next';
-import Image from 'next/image';
 import ServicesSection from './Services';
 import KanopiArticleSEO from './KanopiArticleSEO';
+import WhatsAppCtaButton from './WhatsAppCtaButton';
 
-// 1. Metadata Config untuk SEO & Open Graph
+const WHATSAPP_URL =
+  'https://wa.me/6282114507599?text=Halo%20Prima%20Space,%20Saya%20Mau%20Konsultasi%20tentang%20Kanopi%20Bali';
+
 export const metadata: Metadata = {
   title: 'Jasa Kanopi Bali | Pembuatan & Pemasangan Kanopi Minimalis Murah',
   description:
@@ -25,12 +27,11 @@ export const metadata: Metadata = {
 };
 
 export default function Home() {
-  // 2. Schema Markup JSON-LD untuk LocalBusiness
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
     name: 'Jasa Kanopi Bali',
-    image: 'https://domain-anda.com/hero-kanopi.jpg',
+    image: 'https://primaspace.id/hero-kanopi.jpg',
     telephone: '+6282114507599',
     address: {
       '@type': 'PostalAddress',
@@ -49,7 +50,6 @@ export default function Home() {
 
   return (
     <>
-      {/* Schema Markup Injection */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -70,12 +70,12 @@ export default function Home() {
                 Melayani pemasangan kanopi Alderon, Kaca Tempered, SolarTuff, dan Baja Ringan di seluruh wilayah Bali dengan material tahan cuaca tropis.
               </p>
               <div className="pt-2">
-                <a
-                  href="https://wa.me/6282114507599?text=Halo%20saya%20ingin%20konsultasi%20kanopi"
+                <WhatsAppCtaButton
+                  href={WHATSAPP_URL}
                   className="inline-block bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold px-8 py-4 rounded-xl shadow-lg transition-all"
                 >
                   Konsultasi Gratis via WhatsApp
-                </a>
+                </WhatsAppCtaButton>
               </div>
             </div>
           </div>
@@ -83,7 +83,7 @@ export default function Home() {
 
         {/* SERVICES SECTION */}
         <section className="py-16 px-6 max-w-6xl mx-auto">
-            <ServicesSection />
+          <ServicesSection />
           <div className="text-center mb-12">
             <h2 className="text-3xl font-bold">Layanan Kanopi Populer di Bali</h2>
             <p className="text-slate-600 mt-2">

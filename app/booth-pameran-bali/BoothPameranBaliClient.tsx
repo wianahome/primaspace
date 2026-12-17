@@ -4,6 +4,13 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { Breadcrumb } from '../components/Breadcrumb';
+import React from 'react';
+
+declare global {
+  interface Window {
+    gtag_report_conversion?: (url?: string) => boolean | void;
+  }
+}
 
 const boothGallery = [
   {
@@ -22,6 +29,25 @@ const boothGallery = [
     title: 'Booth Event Denpasar',
   },
 ];
+
+const WHATSAPP_URL =
+  "https://wa.me/6282114507599?text=Halo%20Prima%20Space,%20Saya%20Mau%20Konsultasi%20tentang%20Booth%20Pameran%20Bali";
+
+const handleWhatsAppClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (typeof window !== "undefined" && typeof window.gtag_report_conversion === "function") {
+      e.preventDefault();
+      let opened = false;
+      const openWhatsApp = () => {
+        if (!opened) {
+          opened = true;
+          window.open(WHATSAPP_URL, "_blank", "noopener,noreferrer");
+        }
+      };
+
+      window.gtag_report_conversion(undefined);
+      setTimeout(openWhatsApp, 250);
+    }
+  };
 
 export function BoothPameranBaliClient() {
   return (
@@ -64,13 +90,15 @@ export function BoothPameranBaliClient() {
                   serta pemasangan di lokasi event di Bali dan Denpasar.
                 </p>
                 <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
-                  <Link
-                    href="https://wa.me/6282114507599?text=Halo%20PrimaSpace,%20saya%20ingin%20konsultasi%20booth%20pameran%20Bali"
+                  <a
+                    href={WHATSAPP_URL}
                     target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={handleWhatsAppClick}
                     className="inline-flex items-center justify-center rounded-full bg-amber-600 px-7 py-3 text-base font-semibold text-white shadow-sm transition hover:bg-amber-700"
                   >
                     Konsultasi Booth
-                  </Link>
+                  </a>
                   <Link
                     href="/"
                     className="inline-flex items-center justify-center rounded-full border border-slate-300 bg-white px-7 py-3 text-base font-semibold text-slate-900 transition hover:border-amber-500 hover:text-amber-600"
