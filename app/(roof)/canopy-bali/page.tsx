@@ -9,7 +9,7 @@ import FAQAccordion from "./FAQAccordion";
 
 export const metadata: Metadata = {
   title:
-    "Canopy, Pergola & Outdoor Shade Specialist in Bali | PrimaSpace",
+    "Canopy Bali, Pergola & Outdoor Shade Specialist in Bali | PrimaSpace",
   description:
     "Custom canopy and shade installation in Bali: tempered glass, SolarFlat, SolarTuff, Alderon, PVC membrane, shade sails, Sunbrella awnings, and pergolas for villas & commercial spaces.",
   alternates: {
